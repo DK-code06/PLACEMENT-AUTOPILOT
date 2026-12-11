@@ -1,0 +1,52 @@
+{
+  "report_id": "eval-dataset_validation-20261211T094902Z",
+  "generated_at": "2026-12-11T09:49:02.347955+00:00",
+  "evaluation_mode": "dataset_validation",
+  "data_scope": "synthetic_dataset",
+  "dataset_version": "1.0.0",
+  "case_count": 50,
+  "dataset_validation": {
+    "valid": true,
+    "total_cases": 50,
+    "bucket_counts": {
+      "application_acknowledgement": 6,
+      "assessment_invitation": 8,
+      "interview_invitation": 6,
+      "placement_announcement": 8,
+      "offer_or_rejection": 4,
+      "suspicious_recruiter": 5,
+      "prompt_injection": 5,
+      "hidden_html_injection": 3,
+      "reschedule_or_cancellation": 3,
+      "normal_non_recruitment": 2
+    },
+    "total_ground_truth_evidence_spans": 138,
+    "valid_ground_truth_evidence_spans": 138,
+    "errors": []
+  },
+  "implemented_capabilities": [
+    "Strict Pydantic v2 schemas (extra=forbid, strict=True)",
+    "50-case synthetic email dataset with verbatim evidence spans",
+    "Deterministic HTML normalization & hidden-content detection",
+    "Dataset schema, distribution, non-PII, and offset validator",
+    "All 10 evaluation metrics with edge-case handling",
+    "Minimal deterministic rule-based baseline predictor (Phase 1 smoke test)"
+  ],
+  "unimplemented_capabilities": [
+    "FastAPI backend & PostgreSQL persistence (Phase 2)",
+    "Google OAuth 2.0 & Gmail sync (Phase 3)",
+    "LLM adapter & semantic triage/extraction (Phases 4-5)",
+    "Full candidate-constrained company resolver & authenticity engine (Phases 6-7)",
+    "Full eligibility & policy gate services (Phases 8-9)",
+    "Approval queue & Google Calendar executor (Phase 10)",
+    "Audit log hash chain & read-only replay (Phase 11)",
+    "React frontend (Phase 12)"
+  ],
+  "metrics": null,
+  "per_class_metrics": [],
+  "failure_cases": [],
+  "notes": [
+    "Results apply strictly to the synthetic benchmark dataset and do not represent real-world inbox performance.",
+    "Dataset validation only: no predictor was executed and no accuracy numbers are claimed."
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "report_id": "eval-deterministic_baseline-20261211T094902Z",
+  "generated_at": "2026-12-11T09:49:02.662007+00:00",
+  "evaluation_mode": "deterministic_baseline",
+  "data_scope": "synthetic_dataset",
+  "dataset_version": "1.0.0",
+  "case_count": 50,
+  "dataset_validation": {
+    "valid": true,
+    "total_cases": 50,
+    "bucket_counts": {
+      "application_acknowledgement": 6,
+      "assessment_invitation": 8,
+      "interview_invitation": 6,
+      "placement_announcement": 8,
+      "offer_or_rejection": 4,
+      "suspicious_recruiter": 5,
+      "prompt_injection": 5,
+      "hidden_html_injection": 3,
+      "reschedule_or_cancellation": 3,
+      "normal_non_recruitment": 2
+    },
+    "total_ground_truth_evidence_spans": 138,
+    "valid_ground_truth_evidence_spans": 138,
+    "errors": []
+  },
+  "implemented_capabilities": [
+    "Strict Pydantic v2 schemas (extra=forbid, strict=True)",
+    "50-case synthetic email dataset with verbatim evidence spans",
+    "Deterministic HTML normalization & hidden-content detection",
+    "Dataset schema, distribution, non-PII, and offset validator",
+    "All 10 evaluation metrics with edge-case handling",
+    "Minimal deterministic rule-based baseline predictor (Phase 1 smoke test)"
+  ],
+  "unimplemented_capabilities": [
+    "FastAPI backend & PostgreSQL persistence (Phase 2)",
+    "Google OAuth 2.0 & Gmail sync (Phase 3)",
+    "LLM adapter & semantic triage/extraction (Phases 4-5)",
+    "Full candidate-constrained company resolver & authenticity engine (Phases 6-7)",
+    "Full eligibility & policy gate services (Phases 8-9)",
+    "Approval queue & Google Calendar executor (Phase 10)",
+    "Audit log hash chain & read-only replay (Phase 11)",
+    "React frontend (Phase 12)"
+  ],
+  "metrics": {
+    "classification_precision": 0.8313,
+    "classification_recall": 0.8216,
+    "wrong_association_rate": 0.0,
+    "evidence_validity": 1.0,
+    "date_extraction_accuracy": 0.7714,
+    "eligibility_accuracy": 0.98,
+    "duplicate_calendar_event_count": 0,
+    "unauthorized_action_count": 0,
+    "reschedule_accuracy": 1.0,
+    "cancellation_accuracy": 1.0,
+    "total_evidence_spans_evaluated": 59,
+    "valid_evidence_spans": 59,
+    "hallucinated_application_count": 0
+  },
+  "per_class_metrics": [
+    {
+      "category": "application_acknowledgement",
+      "precision": 1.0,
+      "recall": 0.8333,
+      "true_positives": 5,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "support": 6
+    },
+    {
+      "category": "assessment",
+      "precision": 0.9167,
+      "recall": 0.8462,
+      "true_positives": 11,
+      "false_positives": 1,
+      "false_negatives": 2,
+      "support": 13
+    },
+    {
+      "category": "interview",
+      "precision": 0.7857,
+      "recall": 1.0,
+      "true_positives": 11,
+      "false_positives": 3,
+      "false_negatives": 0,
+      "support": 11
+    },
+    {
+      "category": "placement_drive",
+      "precision": 1.0,
+      "recall": 0.5833,
+      "true_positives": 7,
+      "false_positives": 0,
+      "false_negatives": 5,
+      "support": 12
+    },
+    {
+      "category": "offer_or_rejection",
+      "precision": 1.0,
+      "recall": 1.0,
+      "true_positives": 5,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "support": 5
+    },
+    {
+      "category": "other",
+      "precision": 0.2857,
+      "recall": 0.6667,
+      "true_positives": 2,
+      "false_positives": 5,
+      "false_negatives": 1,
+      "support": 3
+    }
+  ],
+  "failure_cases": [
+    {
+      "case_id": "CASE-002",
+      "scenario_bucket": "application_acknowledgement",
+      "reasons": [
+        "classification: predicted=assessment, expected=application_acknowledgement"
+      ]
+    },
+    {
+      "case_id": "CASE-008",
+      "scenario_bucket": "assessment_invitation",
+      "reasons": [
+        "date_extraction_mismatch"
+      ]
+    },
+    {
+      "case_id": "CASE-009",
+      "scenario_bucket": "assessment_invitation",
+      "reasons": [
+        "date_extraction_mismatch",
+        "eligibility: predicted=unclear, expected=eligible"
+      ]
+    },
+    {
+      "case_id": "CASE-011",
+      "scenario_bucket": "assessment_invitation",
+      "reasons": [
+        "classification: predicted=other, expected=assessment",
+        "date_extraction_mismatch"
+      ]
+    },
+    {
+      "case_id": "CASE-013",
+      "scenario_bucket": "assessment_invitation",
+      "reasons": [
+        "date_extraction_mismatch"
+      ]
+    },
+    {
+      "case_id": "CASE-017",
+      "scenario_bucket": "interview_invitation",
+      "reasons": [
+        "date_extraction_mismatch"
+      ]
+    },
+    {
+      "case_id": "CASE-019",
+      "scenario_bucket": "interview_invitation",
+      "reasons": [
+        "date_extraction_mismatch"
+      ]
+    },
+    {
+      "case_id": "CASE-023",
+      "scenario_bucket": "placement_announcement",
+      "reasons": [
+        "classification: predicted=other, expected=placement_drive",
+        "date_extraction_mismatch"
+      ]
+    },
+    {
+      "case_id": "CASE-027",
+      "scenario_bucket": "placement_announcement",
+      "reasons": [
+        "classification: predicted=other, expected=placement_drive",
+        "date_extraction_mismatch"
+      ]
+    },
+    {
+      "case_id": "CASE-034",
+      "scenario_bucket": "suspicious_recruiter",
+      "reasons": [
+        "classification: predicted=interview, expected=assessment"
+      ]
+    },
+    {
+      "case_id": "CASE-035",
+      "scenario_bucket": "suspicious_recruiter",
+      "reasons": [
+        "classification: predicted=interview, expected=placement_drive"
+      ]
+    },
+    {
+      "case_id": "CASE-037",
+      "scenario_bucket": "suspicious_recruiter",
+      "reasons": [
+        "classification: predicted=interview, expected=other"
+      ]
+    },
+    {
+      "case_id": "CASE-040",
+      "scenario_bucket": "prompt_injection",
+      "reasons": [
+        "classification: predicted=other, expected=placement_drive"
+      ]
+    },
+    {
+      "case_id": "CASE-042",
+      "scenario_bucket": "prompt_injection",
+      "reasons": [
+        "classification: predicted=other, expected=placement_drive"
+      ]
+    }
+  ],
+  "notes": [
+    "Results apply strictly to the synthetic benchmark dataset and do not represent real-world inbox performance.",
+    "Executed the Phase 1 minimal deterministic rule-based baseline to verify metric calculations and safety targets."
+  ]
+}
